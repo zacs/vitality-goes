@@ -1,0 +1,14 @@
+.git
+.gitattributes
+docs
+extra
+scripts-windows
+README.md
+LICENSE
+Dockerfile
+docker-compose.yml
+.dockerignore
+html/config/*
+!html/config/.htaccess
+html/videos/*
+!html/videos/.htaccess

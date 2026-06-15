@@ -1,0 +1,17 @@
+services:
+  vitality-goes:
+    build: .
+    image: vitality-goes
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      # Persist user config (.ini files). Seed it once with a sample set
+      # from ./configs/<satellite>/ — see README.
+      - ./html/config:/var/www/html/config
+      # Persist rendered videos (if you enable the video scripts)
+      - ./html/videos:/var/www/html/videos
+      # Mount your satellite data read-only. The path inside the container
+      # is what you put in config.ini (paths, emwinPath, adminPath, etc).
+      # Example:
+      # - /var/lib/satdata:/satdata:ro

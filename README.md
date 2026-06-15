@@ -143,6 +143,25 @@ Afterwards, verify your web server is working. When you navigate to the IP of yo
 
 ## Installing Vitality GOES
 
+### Docker (turnkey)
+If you'd rather skip the manual Apache/PHP setup, the repository ships a `Dockerfile` and `docker-compose.yml`. On a modern Ubuntu server with Docker installed:
+
+```bash
+git clone https://github.com/JVital2013/vitality-goes
+cd vitality-goes
+
+# Seed the config dir with a sample set (pick one that matches your setup)
+cp -r configs/satdump-goes19/* html/config/
+
+# Edit html/config/config.ini to point at your satellite data path
+# inside the container (e.g. /satdata/...), then enable the matching
+# bind mount in docker-compose.yml.
+
+docker compose up -d
+```
+
+Vitality GOES will be available at `http://<server>:8080` (override with the `HTTP_PORT` env var). The compose file persists `html/config` and `html/videos` on the host so your settings and rendered videos survive container rebuilds.
+
 ### Linux
 In a command line, run the following commands:
 
